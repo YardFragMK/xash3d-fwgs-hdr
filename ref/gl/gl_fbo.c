@@ -13,6 +13,7 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 */
 
+
 #include "gl_local.h"
 
 #if !XASH_GLES || !XASH_GL_STATIC
