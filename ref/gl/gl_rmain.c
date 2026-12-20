@@ -18,6 +18,7 @@ GNU General Public License for more details.
 #include "library.h"
 #include "beamdef.h"
 #include "entity_types.h"
+#include "gl_hdr.h"
 
 
 #define IsLiquidContents( cnt )	( cnt == CONTENTS_WATER || cnt == CONTENTS_SLIME || cnt == CONTENTS_LAVA )
@@ -1172,6 +1173,7 @@ void R_EndFrame( void )
 #if XASH_PS4
 	GNM_ShimEndFrame();
 #endif
+	R_HdrFrame();
 #if XASH_WIN32
 	R_NudgePresent();
 #endif

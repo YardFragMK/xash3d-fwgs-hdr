@@ -17,6 +17,7 @@ GNU General Public License for more details.
 #define APIENTRY_LINKAGE
 #include "gl_local.h"
 #include "gl_export.h"
+#include "gl_hdr.h" 
 
 #if XASH_GL4ES
 #include "gl4es/include/gl4esinit.h"
@@ -422,6 +423,7 @@ static void R_NewMap( void )
 	if( R_HasEnabledVBO( ))
 		R_GenerateVBO();
 	R_ResetRipples();
+	R_HdrResetAdaptation();
 
 	if( gEngfuncs.drawFuncs->R_NewMap != NULL )
 		gEngfuncs.drawFuncs->R_NewMap();

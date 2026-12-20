@@ -1,5 +1,6 @@
 
 #include "gl_local.h"
+#include "gl_hdr.h" 
 #if XASH_GL4ES
 #include "gl4es/include/gl4esinit.h"
 #include "gl4es/include/gl4eshint.h"
@@ -1253,6 +1254,8 @@ static void GL_InitCommands( void )
 	gEngfuncs.Cvar_RegisterVariable( &r_large_lightmaps );
 	gEngfuncs.Cvar_RegisterVariable( &r_scene_scale );
 
+	R_HdrRegisterCvars();
+
 	gEngfuncs.Cvar_RegisterVariable( &gl_extensions );
 	gEngfuncs.Cvar_RegisterVariable( &gl_texture_nearest );
 	gEngfuncs.Cvar_RegisterVariable( &gl_lightmap_nearest );
@@ -1390,6 +1393,7 @@ void R_Shutdown( void )
 		return;
 
 	GL_RemoveCommands();
+	R_HdrShutdown();
 	GL_FreeRenderTargets();
 	R_ShutdownImages();
 #if !XASH_GLES && !XASH_GL_STATIC

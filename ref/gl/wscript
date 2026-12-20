@@ -37,7 +37,7 @@ def build(bld):
 		libs += [ 'gnm_shim' ]
 
 	source = bld.path.ant_glob(['*.c', 'gl2_shim/*.c'])
-	includes = '.'
+	includes = [ '.', '../../3rdparty/hdrgl1' ]
 
 	targets = {
 		'ref_gl': {
